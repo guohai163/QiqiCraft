@@ -118,6 +118,72 @@ export const BlockCubeIcon: React.FC<{ blockId: BlockId; size?: number; classNam
           <line x1="48" y1="37.5" x2="45" y2="50" stroke="#fef08a" strokeWidth="1.2" />
         </>
       )}
+      {blockId === 'burger_block' && (
+        <>
+          {/* Layered burger bands on both side faces: bun / lettuce / cheese / tomato / patty / bun */}
+          {(
+            [
+              [0, 7, '#f59e0b'],
+              [7, 10, '#65a30d'],
+              [10, 12, '#facc15'],
+              [12, 14, '#ef4444'],
+              [14, 20, '#78350f'],
+              [20, 26, '#d97706'],
+            ] as [number, number, string][]
+          ).map(([a, b, color]) => (
+            <React.Fragment key={`${a}-${color}`}>
+              <polygon points={`6,${19 + a} 32,${32 + a} 32,${32 + b} 6,${19 + b}`} fill={color} />
+              <polygon points={`32,${32 + a} 58,${19 + a} 58,${19 + b} 32,${32 + b}`} fill={color} />
+            </React.Fragment>
+          ))}
+          {/* Darken right face for 3D lighting */}
+          <polygon points="32,32 58,19 58,45 32,58" fill="#000000" opacity="0.16" />
+          {/* Wavy lettuce edge */}
+          <polyline points="6,29 10,31.5 14,30.5 18,33.5 22,32.5 26,35.5 32,38" fill="none" stroke="#a3e635" strokeWidth="1.2" />
+          <polyline points="32,38 37,36.5 41,37 45,34 49,34.5 53,31.5 58,29" fill="none" stroke="#a3e635" strokeWidth="1.2" />
+          {/* Cheese drip */}
+          <polygon points="14,33 18,35 16,38" fill="#facc15" />
+          <polygon points="44,38 48,36 47,40" fill="#facc15" />
+          {/* Golden top bun with sesame seeds */}
+          <polygon points="32,6 58,19 32,32 6,19" fill="#fbbf24" stroke="#18181b" strokeWidth="2" />
+          <polygon points="32,10 50,19 32,28 14,19" fill="#fcd34d" opacity="0.7" />
+          {(
+            [
+              [24, 15], [33, 12], [40, 17], [28, 21], [37, 23], [20, 19], [44, 21], [31, 17],
+            ] as [number, number][]
+          ).map(([sx, sy]) => (
+            <ellipse key={`${sx}-${sy}`} cx={sx} cy={sy} rx="1.6" ry="0.9" fill="#fffbeb" />
+          ))}
+          {/* Outline edges */}
+          <polyline points="6,19 6,45 32,58 58,45 58,19" fill="none" stroke="#18181b" strokeWidth="2" />
+          <line x1="32" y1="32" x2="32" y2="58" stroke="#18181b" strokeWidth="2" />
+        </>
+      )}
+      {blockId === 'bunny_gray' && (
+        <>
+          {/* Long upright ears popping out of the top */}
+          <ellipse cx="23" cy="11" rx="4" ry="10" fill="#9ca3af" stroke="#18181b" strokeWidth="1.6" transform="rotate(-12 23 11)" />
+          <ellipse cx="23" cy="12" rx="1.8" ry="7" fill="#f9a8d4" transform="rotate(-12 23 12)" />
+          <ellipse cx="38" cy="10" rx="4" ry="10" fill="#9ca3af" stroke="#18181b" strokeWidth="1.6" transform="rotate(10 38 10)" />
+          <ellipse cx="38" cy="11" rx="1.8" ry="7" fill="#f9a8d4" transform="rotate(10 38 11)" />
+          {/* Left face: cute bunny face */}
+          <polygon points="13,37 27,44 27,51 13,44" fill="#e5e7eb" opacity="0.85" />
+          <circle cx="13" cy="31" r="2.8" fill="#111827" />
+          <circle cx="12.2" cy="30.2" r="0.9" fill="#ffffff" />
+          <circle cx="25" cy="37" r="2.8" fill="#111827" />
+          <circle cx="24.2" cy="36.2" r="0.9" fill="#ffffff" />
+          <polygon points="18,38 21,39.5 19.5,41" fill="#f472b6" />
+          <polyline points="17,42 19.5,43 22,44.5" fill="none" stroke="#374151" strokeWidth="1" />
+          <polygon points="19,44 21.6,45.3 21.6,47.6 19,46.3" fill="#ffffff" stroke="#9ca3af" strokeWidth="0.4" />
+          <ellipse cx="10" cy="37" rx="2" ry="1.2" fill="#f472b6" opacity="0.55" />
+          <ellipse cx="29" cy="46" rx="2" ry="1.2" fill="#f472b6" opacity="0.55" />
+          <line x1="7" y1="40" x2="13" y2="41" stroke="#4b5563" strokeWidth="0.7" />
+          <line x1="26" y1="48" x2="31" y2="51" stroke="#4b5563" strokeWidth="0.7" />
+          {/* Right face: fluffy white cotton tail */}
+          <circle cx="45" cy="39" r="5.5" fill="#f8fafc" stroke="#d1d5db" strokeWidth="1" />
+          <circle cx="43.5" cy="37.5" r="1.8" fill="#ffffff" />
+        </>
+      )}
     </svg>
   );
 };

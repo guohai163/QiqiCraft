@@ -206,7 +206,7 @@ export const ParentModal: React.FC<ParentModalProps> = ({
         [blockId]: (state.blocksInventory[blockId] || 0) + count,
       },
     });
-    showToast(`🦄 已发放特殊发光砖块：【${meta.name} +${count}】！`);
+    showToast(`🎁 已发放家长限定砖块：【${meta.name} +${count}】！`);
   };
 
   const handleGrantAllPonyBlocks = () => {
@@ -554,6 +554,58 @@ export const ParentModal: React.FC<ParentModalProps> = ({
                               type="button"
                               onClick={() => handleGrantSpecialBlock(bId, 3)}
                               className="px-3 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 active:scale-95 text-zinc-950 font-black text-xs"
+                            >
+                              +3块
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Parent-only Fun Blocks: Burger & Gray Bunny */}
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-amber-950/85 via-zinc-900 to-slate-800/85 border-2 border-amber-400/50 space-y-3">
+                  <div>
+                    <div className="text-sm font-black text-amber-200 flex items-center gap-1.5">
+                      <Gift className="w-4 h-4 text-amber-300 shrink-0" />
+                      <span>🍔🐰 发放家长限定趣味砖块</span>
+                    </div>
+                    <p className="text-xs text-amber-200/70 mt-0.5">
+                      仅限家长发放，商店里买不到，可以在《我的世界》里摆放！
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {(['burger_block', 'bunny_gray'] as BlockId[]).map((bId) => {
+                      const meta = BLOCK_CATALOG[bId];
+                      return (
+                        <div
+                          key={bId}
+                          className="p-3 rounded-xl bg-black/50 border border-amber-400/30 flex items-center justify-between gap-2"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <BlockCubeIcon blockId={bId} size={38} />
+                            <div className="min-w-0">
+                              <div className="text-xs font-black text-white truncate">
+                                {meta.name}
+                              </div>
+                              <div className="text-[11px] text-amber-300">
+                                背包现有: {state.blocksInventory[bId] || 0} 块
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleGrantSpecialBlock(bId, 1)}
+                              className="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-black text-xs"
+                            >
+                              +1块
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleGrantSpecialBlock(bId, 3)}
+                              className="px-3 py-2 rounded-lg bg-amber-300 hover:bg-amber-200 active:scale-95 text-zinc-950 font-black text-xs"
                             >
                               +3块
                             </button>

@@ -17,7 +17,9 @@ export type BlockId =
   | 'bookshelf'
   | 'pony_twilight'
   | 'pony_rainbow'
-  | 'pony_pinkie';
+  | 'pony_pinkie'
+  | 'burger_block'
+  | 'bunny_gray';
 
 export type FoodId = 'bone' | 'fish' | 'sweet_berries' | 'bamboo' | 'golden_apple';
 

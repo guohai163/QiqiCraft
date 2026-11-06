@@ -58,7 +58,7 @@ export const HeroShop: React.FC<HeroShopProps> = ({ state, onUpdateState }) => {
     const meta = BLOCK_CATALOG[blockId];
     if (meta.parentOnly) {
       sound.playClick();
-      setVillagerSpeech(`👑【${meta.name}】是爸爸妈妈专属发放的魔法发光砖块哦！表现超棒时请爸爸妈妈在右上角【家长】面板里奖励给你吧！`);
+      setVillagerSpeech(`👑【${meta.name}】是爸爸妈妈专属发放的限定砖块哦！表现超棒时就请爸爸妈妈在家长后台奖励给你吧！`);
       return;
     }
     if (state.emeralds < meta.priceEmeralds) {

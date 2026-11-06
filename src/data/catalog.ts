@@ -228,6 +228,28 @@ export const BLOCK_CATALOG: Record<BlockId, BlockMeta> = {
     priceEmeralds: 99,
     description: '👑 家长表扬限定！印有小马宝莉碧琪与彩色气球标志的甜心发光方块！',
   },
+  burger_block: {
+    id: 'burger_block',
+    name: '美味汉堡砖',
+    rarity: 'epic',
+    topColor: '#d97706',
+    sideColor: '#b45309',
+    accentColor: '#fef3c7',
+    parentOnly: true,
+    priceEmeralds: 99,
+    description: '🍔 家长限定！面包、生菜、芝士、牛肉饼层层叠起的立体大汉堡方块，看着就好香！',
+  },
+  bunny_gray: {
+    id: 'bunny_gray',
+    name: '灰灰小兔砖',
+    rarity: 'epic',
+    topColor: '#9ca3af',
+    sideColor: '#6b7280',
+    accentColor: '#fbcfe8',
+    parentOnly: true,
+    priceEmeralds: 99,
+    description: '🐰 家长限定！长着粉色长耳朵和圆圆眼睛的灰色小兔子方块，软萌可爱！',
+  },
 };
 
 export const FOOD_CATALOG: Record<FoodId, FoodMeta> = {

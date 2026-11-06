@@ -170,6 +170,8 @@ function getInitialPlayerState(tz?: string): PlayerState {
       pony_twilight: 0,
       pony_rainbow: 0,
       pony_pinkie: 0,
+      burger_block: 0,
+      bunny_gray: 0,
     },
     foodsInventory: {
       bone: 3,

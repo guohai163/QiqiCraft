@@ -59,7 +59,11 @@ interface VoxelWorldProps {
 }
 
 // Procedural 16x16 Minecraft-style Pixel Texture Generator
-function createPixelBlockTexture(blockId: BlockId, isTopFace = false): THREE.CanvasTexture {
+function createPixelBlockTexture(
+  blockId: BlockId,
+  isTopFace = false,
+  variant?: 'bottom' | 'back' | 'plain'
+): THREE.CanvasTexture {
   const meta = BLOCK_CATALOG[blockId] || BLOCK_CATALOG.grass;
   const canvas = document.createElement('canvas');
   canvas.width = 16;
@@ -282,6 +286,111 @@ function createPixelBlockTexture(blockId: BlockId, isTopFace = false): THREE.Can
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(12, 12, 2, 2);
     }
+  } else if (blockId === 'burger_block') {
+    if (variant === 'bottom') {
+      // Bottom bun underside
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(0, 0, 16, 16);
+      ctx.fillStyle = 'rgba(0,0,0,0.12)';
+      ctx.fillRect(2, 2, 12, 12);
+    } else if (isTopFace) {
+      // Golden top bun with sesame seeds
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(0, 0, 16, 16);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(2, 2, 12, 12);
+      ctx.fillStyle = '#fcd34d';
+      ctx.fillRect(4, 4, 8, 8);
+      ctx.fillStyle = '#fffbeb';
+      const seeds = [
+        [3, 3], [8, 2], [12, 4], [5, 7], [10, 7], [2, 11], [7, 11], [12, 12], [8, 5],
+      ];
+      for (const [sx, sy] of seeds) {
+        ctx.fillRect(sx, sy, 2, 1);
+      }
+    } else {
+      // Layered burger cross-section: bun / lettuce / cheese / patty / bun
+      ctx.fillStyle = '#f59e0b'; // top bun
+      ctx.fillRect(0, 0, 16, 4);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(0, 0, 16, 1);
+      ctx.fillStyle = '#fffbeb';
+      ctx.fillRect(3, 1, 1, 1);
+      ctx.fillRect(9, 2, 1, 1);
+      ctx.fillRect(13, 1, 1, 1);
+      ctx.fillStyle = '#65a30d'; // lettuce
+      ctx.fillRect(0, 4, 16, 2);
+      ctx.fillStyle = '#84cc16';
+      for (let x = 0; x < 16; x += 3) ctx.fillRect(x, 6, 2, 1);
+      ctx.fillStyle = '#facc15'; // cheese
+      ctx.fillRect(0, 7, 16, 1);
+      ctx.fillRect(4, 8, 2, 1);
+      ctx.fillRect(11, 8, 2, 1);
+      ctx.fillStyle = '#ef4444'; // tomato
+      ctx.fillRect(0, 8, 4, 1);
+      ctx.fillRect(6, 8, 5, 1);
+      ctx.fillRect(13, 8, 3, 1);
+      ctx.fillStyle = '#78350f'; // beef patty
+      ctx.fillRect(0, 9, 16, 3);
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(2, 10, 2, 1);
+      ctx.fillRect(8, 11, 2, 1);
+      ctx.fillRect(12, 10, 2, 1);
+      ctx.fillStyle = '#d97706'; // bottom bun
+      ctx.fillRect(0, 12, 16, 4);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(0, 15, 16, 1);
+    }
+  } else if (blockId === 'bunny_gray') {
+    if (isTopFace) {
+      // Two long floppy ears lying on top
+      ctx.fillStyle = '#d1d5db';
+      ctx.fillRect(3, 1, 4, 11);
+      ctx.fillRect(9, 1, 4, 11);
+      ctx.fillStyle = '#f9a8d4';
+      ctx.fillRect(4, 2, 2, 8);
+      ctx.fillRect(10, 2, 2, 8);
+    } else if (variant === 'back') {
+      // Fluffy white cotton tail
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(6, 8, 4, 4);
+      ctx.fillRect(5, 9, 6, 2);
+      ctx.fillRect(7, 7, 2, 6);
+    } else if (variant === 'bottom') {
+      ctx.fillStyle = 'rgba(0,0,0,0.12)';
+      ctx.fillRect(0, 0, 16, 16);
+    } else if (variant === 'plain') {
+      // Soft fur side: subtle lighter tufts
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(3, 4, 2, 1);
+      ctx.fillRect(10, 9, 2, 1);
+      ctx.fillRect(6, 12, 2, 1);
+    } else {
+      // Cute gray bunny face
+      ctx.fillStyle = '#e5e7eb'; // light muzzle
+      ctx.fillRect(5, 9, 6, 5);
+      ctx.fillStyle = '#111827'; // big round eyes
+      ctx.fillRect(3, 5, 3, 3);
+      ctx.fillRect(10, 5, 3, 3);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(3, 5, 1, 1);
+      ctx.fillRect(10, 5, 1, 1);
+      ctx.fillStyle = '#f472b6'; // pink nose
+      ctx.fillRect(7, 9, 2, 1);
+      ctx.fillStyle = '#374151'; // mouth
+      ctx.fillRect(7, 10, 1, 1);
+      ctx.fillRect(8, 10, 1, 1);
+      ctx.fillRect(6, 11, 1, 1);
+      ctx.fillRect(9, 11, 1, 1);
+      ctx.fillStyle = '#ffffff'; // tiny bunny teeth
+      ctx.fillRect(7, 12, 2, 1);
+      ctx.fillStyle = 'rgba(244,114,182,0.55)'; // blush cheeks
+      ctx.fillRect(2, 9, 2, 1);
+      ctx.fillRect(12, 9, 2, 1);
+      ctx.fillStyle = '#9ca3af'; // whiskers
+      ctx.fillRect(1, 11, 3, 1);
+      ctx.fillRect(12, 11, 3, 1);
+    }
   }
 
   // Crisp pixel border
@@ -442,6 +551,29 @@ export const VoxelWorld: React.FC<VoxelWorldProps> = ({
     });
 
     const matArray = [sideMat, sideMat, topMat, sideMat, sideMat, sideMat];
+
+    // Parent-only food / animal blocks get dedicated bottom & back faces
+    // Face order: [+x, -x, +y(top), -y(bottom), +z(front), -z(back)]
+    if (blockId === 'burger_block' || blockId === 'bunny_gray') {
+      const bottomMat = new THREE.MeshLambertMaterial({
+        ...commonProps,
+        map: createPixelBlockTexture(blockId, false, 'bottom'),
+      });
+      matArray[3] = bottomMat;
+      if (blockId === 'bunny_gray') {
+        const backMat = new THREE.MeshLambertMaterial({
+          ...commonProps,
+          map: createPixelBlockTexture(blockId, false, 'back'),
+        });
+        const plainMat = new THREE.MeshLambertMaterial({
+          ...commonProps,
+          map: createPixelBlockTexture(blockId, false, 'plain'),
+        });
+        matArray[0] = plainMat;
+        matArray[1] = plainMat;
+        matArray[5] = backMat;
+      }
+    }
     materialsCacheRef.current[blockId] = matArray;
     return matArray;
   };
