@@ -530,8 +530,9 @@ app.post('/api/homework/submit', async (req, res) => {
   "detectedItemsSummary": "一句话总结识别到的题目名称及实际手写完成情况（如：识别到《练习二》乘法题，手写完成0题，处于空白状态）"
 }`;
 
-        const completion = await openai.chat.completions.create({
-          model: settings.openaiModel || 'gpt-4o',
+        const model = settings.openaiModel || 'gpt-4o';
+        const reviewRequest: OpenAI.ChatCompletionCreateParamsNonStreaming = {
+          model,
           response_format: { type: 'json_object' },
           messages: [
             { role: 'system', content: systemPrompt },
@@ -549,8 +550,21 @@ app.post('/api/homework/submit', async (req, res) => {
               ],
             },
           ],
-          max_tokens: 700,
-        });
+        };
+        // GPT-6.2 uses part of the completion budget for reasoning before returning the review.
+        const maxCompletionTokens = model.startsWith('gpt-6.2-') ? 4096 : 700;
+        const completion = await openai.chat.completions
+          .create({ ...reviewRequest, max_completion_tokens: maxCompletionTokens })
+          .catch((error: unknown) => {
+            if (
+              error instanceof OpenAI.BadRequestError &&
+              error.param === 'max_completion_tokens' &&
+              (error.code === 'unsupported_parameter' || error.code === 'unknown_parameter')
+            ) {
+              return openai.chat.completions.create({ ...reviewRequest, max_tokens: 700 });
+            }
+            throw error;
+          });
 
         const rawText = completion.choices[0]?.message?.content || '';
         const parsed = JSON.parse(rawText);
